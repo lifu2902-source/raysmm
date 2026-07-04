@@ -1,0 +1,846 @@
+♥ RAY, [8/17/2025 10:44 AM]
+<!DOCTYPE html>
+<html lang="km">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SMM Service — Template</title>
+    <meta
+      name="description"
+      content="SMM website template in one HTML file: services, pricing, order form, FAQ."
+    />
+    <style>
+      :root {
+        --bg: #0b0f14;
+        --card: #121825;
+        --muted: #8ea0b4;
+        --text: #e6edf6;
+        --brand: #4f8cff;
+        --brand-2: #7bd88f;
+        --danger: #ff6b6b;
+        --ring: 0 0 0 3px rgba(79, 140, 255, 0.35);
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial,
+          sans-serif;
+        background: linear-gradient(180deg, #0b0f14 0%, #0e1420 100%);
+        color: var(--text);
+      }
+      a {
+        color: var(--brand);
+        text-decoration: none;
+      }
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 16px;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        backdrop-filter: saturate(1.2) blur(10px);
+        background: rgba(11, 15, 20, 0.6);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        z-index: 50;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+      }
+      .logo {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        font-weight: 800;
+        letter-spacing: 0.3px;
+      }
+      .logo-mark {
+        width: 28px;
+        height: 28px;
+        border-radius: 9px;
+        background: conic-gradient(from 210deg, var(--brand), var(--brand-2));
+        box-shadow: 0 8px 30px rgba(79, 140, 255, 0.4);
+      }
+      .nav a {
+        color: var(--text);
+        opacity: 0.85;
+        margin-left: 18px;
+        font-weight: 600;
+      }
+
+      .hero {
+        padding: 68px 0 44px;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 28px;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 10px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 999px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .title {
+        font-size: 40px;
+        line-height: 1.1;
+        margin: 14px 0 8px;
+      }
+      .sub {
+        color: var(--muted);
+        font-size: 16px;
+      }
+      .cta {
+        margin-top: 22px;
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        border: 0;
+        padding: 12px 16px;
+        border-radius: 14px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .btn-primary {
+        background: linear-gradient(90deg, var(--brand), #6aa8ff);
+        color: #071221;
+        box-shadow: 0 10px 30px rgba(79, 140, 255, 0.35);
+      }
+      .btn-outline {
+        background: transparent;
+        color: var(--text);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+      }
+      .hero-card {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.04),
+          rgba(255, 255, 255, 0.02)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 18px;
+        padding: 18px;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+      }
+      .kpi {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-top: 18px;
+      }
+      .kpi .card {
+        background: var(--card);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 16px;
+        padding: 14px;
+      }
+      .kpi .v {
+        font-size: 22px;
+        font-weight: 900;
+      }
+      .section {
+        padding: 48px 0;
+      }
+      .section h2 {
+        font-size: 26px;
+        margin: 0 0 14px;
+      }
+      .muted {
+        color: var(--muted);
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 18px;
+        padding: 16px;
+      }
+      .card h3 {
+        margin: 6px 0 8px;
+      }
+
+      .pricing {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .price {
+        font-size: 28px;
+        font-weight: 900;
+      }
+      .pill {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(79, 140, 255, 0.15);
+        border: 1px solid rgba(79, 140, 255, 0.35);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .order {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 18px;
+      }
+      .field {
+        display: grid;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+      label {
+        font-size: 14px;
+        color: #b9c7d9;
+      }
+      input,
+      select,
+      textarea {
+        background: #0b101b;
+        color: var(--text);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        padding: 12px;
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: none;
+        box-shadow: var(--ring);
+        border-color: rgba(79, 140, 255, 0.6);
+      }
+      .hint {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .total {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px;
+        border-radius: 14px;
+        background: linear-gradient(
+          180deg,
+          rgba(123, 216, 143, 0.1),
+          rgba(79, 140, 255, 0.1)
+        );
+        border: 1px dashed rgba(255, 255, 255, 0.18);
+      }
+
+      .faq details {
+        background: var(--card);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 14px;
+        padding: 12px;
+        margin-bottom: 10px;
+      }
+      .faq summary {
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      ♥RAY, [8/17/2025 10: 44 AM] footer {
+        padding: 34px 0;
+        color: var(--muted);
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        margin-top: 30px;
+      }
+
+      @media (max-width: 980px) {
+        .hero-grid,
+        .order {
+          grid-template-columns: 1fr;
+        }
+        .grid-3,
+        .pricing {
+          grid-template-columns: 1fr;
+        }
+        .title {
+          font-size: 32px;
+        }
+      }
+      /* Wing Modal */
+      .modal {
+        position: fixed;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.55);
+        z-index: 100;
+      }
+      .modal.show {
+        display: flex;
+      }
+      .modal-card {
+        width: min(720px, 92vw);
+        background: var(--card);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 18px;
+        padding: 16px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+      }
+      .modal-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 6px;
+      }
+      .xbtn {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        color: var(--text);
+        padding: 6px 10px;
+        border-radius: 10px;
+        cursor: pointer;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 14px;
+      }
+      .qr {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 14px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.03),
+          rgba(255, 255, 255, 0.01)
+        );
+        border: 1px dashed rgba(255, 255, 255, 0.18);
+        padding: 12px;
+      }
+      .copy {
+        display: flex;
+        gap: 8px;
+      }
+      .copy input {
+        flex: 1;
+      }
+      .small {
+        font-size: 12px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <div class="logo"><span class="logo-mark"></span> SMM Boost</div>
+        <nav>
+          <a href="#services">សេវាកម្ម</a>
+          <a href="#pricing">តម្លៃ</a>
+          <a href="#order"> បញ្ជាទិញ</a>
+          <a href="#faq">សំណួរ</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- HERO -->
+      <section class="hero" id="home">
+        <div class="hero-grid">
+          <div>
+            <span class="badge">SMM Platform • Fast Delivery</span>
+            <h1 class="title">
+              លើកស្ទួយបណ្តាញសង្គមរបស់អ្នក — <br />Like, View, Follower, Comment
+            </h1>
+            <p class="sub">
+              គ្រាន់តែបញ្ចូល Link ប៉ុណ្ណោះ។ វិញ្ញាបនប័ត្រ​មានគុណភាព
+              ខ្នាតតម្លៃល្អ និងគាំទ្រក្រុមហ៊ុន 24/7។
+            </p>
+            <div class="cta">
+              <a class="btn btn-primary" href="#order">បញ្ជាទិញឥឡូវនេះ</a>
+              <a class="btn btn-outline" href="#pricing">មើលតម្លៃ</a>
+            </div>
+            <div class="kpi">
+              <div class="card">
+                <div class="v" id="kpiOrders">120k+</div>
+                <div class="muted">ការបញ្ជាទិញ</div>
+              </div>
+              <div class="card">
+                <div class="v">99.5%</div>
+                <div class="muted">អត្រាជោគជ័យ</div>
+              </div>
+              <div class="card">
+                <div class="v">24/7</div>
+                <div class="muted">សេវាកម្មអតិថិជន</div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-card">
+            <h3>សង្ខេបសេវាដែលពេញនិយម</h3>
+            <ul class="muted">
+              <li>Facebook Page Likes</li>
+              <li>Instagram Followers (Real Mix)</li>
+              <li>TikTok Views & Hearts</li>
+              <li>YouTube Subs/Views/Watch Hours</li>
+            </ul>
+            <p class="hint">* សូមប្រើ Link សាធារណៈ (Public) ប៉ុណ្ណោះ។</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICES -->
+      <section class="section" id="services">
+        <h2>សេវាកម្ម</h2>
+        <p class="muted">ជ្រើសរើសបណ្តាញ និងប្រភេទសេវាកម្មដែលអ្នកត្រូវការ។</p>
+        <div class="grid-3">
+          <div class="card">
+            <span class="pill">Facebook</span>
+            <h3>Likes • Followers • Views</h3>
+            <p class="muted">
+              ល្បឿនលឿន, Drop កម្រិតទាប, ប្រព័ន្ធ Auto-refill *
+            </p>
+          </div>
+          <div class="card">
+            <span class="pill">Instagram</span>
+            <h3>Followers • Likes • Reels</h3>
+            <p class="muted">គុណភាពល្អ, មានសមាមាត្រពិត, អាច Target តំបន់ *</p>
+          </div>
+          <div class="card">
+            <span class="pill">TikTok</span>
+            <h3>Views • Hearts • Followers</h3>
+            <p class="muted">សមស្របសម្រាប់ Viral, Boost ឲ្យឆាប់ឡើង</p>
+          </div>
+        </div>
+      </section>
+
+      ♥ RAY, [8/17/2025 10:44 AM]
+      <!-- PRICING -->
+      <section class="section" id="pricing">
+        <h2>តារាងតម្លៃ (ស្មើ/1000)</h2>
+        <p class="muted">
+          តម្លៃគំរូ សម្រាប់សាកល្បង — អ្នកអាចកែតម្លៃក្នុង JS ខាងក្រោមបានភ្លាម។
+        </p>
+        <div class="pricing">
+          <div class="card">
+            <h3>Facebook Likes</h3>
+            <div class="price">$3.50</div>
+            <p class="muted">ល្បឿនលឿន • Refill 30ថ្ងៃ</p>
+          </div>
+          <div class="card">
+            <h3>Instagram Followers</h3>
+            <div class="price">$6.90</div>
+            <p class="muted">Real mix • Drop ទាប</p>
+          </div>
+          <div class="card">
+            <h3>TikTok Views</h3>
+            <div class="price">$1.20</div>
+            <p class="muted">លឿនខ្លាំង • High retention</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ORDER FORM -->
+      <section class="section" id="order">
+        <h2>បែបបទបញ្ជាទិញ</h2>
+        <p class="muted">
+          បញ្ចូលព័ត៌មានខាងក្រោម រួចចុច "គណនាតម្លៃ & បញ្ជាទិញ"។
+        </p>
+        <div class="order">
+          <form id="orderForm" class="card" onsubmit="return false;">
+            <div class="field">
+              <label for="platform">បណ្តាញ/Platform</label>
+              <select id="platform" required>
+                <option value="facebook">Facebook</option>
+                <option value="instagram">Instagram</option>
+                <option value="tiktok">TikTok</option>
+                <option value="youtube">YouTube</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="service">ប្រភេទសេវា</label>
+              <select id="service" required>
+                <option value="likes">Likes</option>
+                <option value="followers">Followers</option>
+                <option value="views">Views</option>
+                <option value="comments">Comments</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="link">Link (Public)</label>
+              <input id="link" type="url" placeholder="https://..." required />
+              <div class="hint">ឧ. Link Page/Post/Video ដែលបើកសាធារណៈ</div>
+            </div>
+            <div class="field">
+              <label for="qty">បរិមាណ (Min 50)</label>
+              <input
+                id="qty"
+                type="number"
+                min="50"
+                step="10"
+                value="100"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="contact">ទំនាក់ទំនង (Email ឬ Telegram)</label>
+              <input
+                id="contact"
+                type="text"
+                placeholder="name@example.com | @telegram"
+                required
+              />
+            </div>
+            <div class="total">
+              <strong>តម្លៃសរុប</strong>
+              <div>
+                <span id="calcQty">100</span> x
+                <span id="calcRate">$0.00</span> =
+                <strong id="calcTotal">$0.00</strong>
+              </div>
+            </div>
+            <div class="hint">
+              ការទូទាត់៖ ABA / Wing / Acleda — អ្នកអាចកែសម្រួលខ្លួនឯងនៅផ្នែក
+              Footer
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 12px">
+              <button class="btn btn-primary" id="btnCalc">
+                គណនាតម្លៃ & បញ្ជាទិញ
+              </button>
+              <button class="btn btn-outline" id="btnClear" type="reset">
+                សម្អាត
+              </button>
+            </div>
+          </form>
+          <div class="card">
+            <h3>ព័ត៌មានសំខាន់</h3>
+            <ul class="muted">
+              <li>ចូរប្រើ Link សាធារណៈ (Public) ប៉ុណ្ណោះ</li>
+              <li>មិនអាចធានា 100% ចំពោះ Drop ទេ ប៉ុន្តែមាន Refill *</li>
+              <li>ពេលវេលាដំណើរការ ជាទូទៅ 5នាទី–12ម៉ោង</li>
+              <li>បើមានបញ្ហា សូមទាក់ទងតាម Telegram</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section faq" id="faq">
+        <h2>សំណួរញឹកញាប់ (FAQ)</h2>
+        <details>
+          <summary>តើសេវា này សុវត្ថិភាពទេ?</summary>
+          <p class="muted">
+            យើងប្រើវិធីសាស្ត្រដែលសុវត្ថិភាពសម្រាប់គណនី។ ទោះជាយ៉ាងណា
+            សូមគោរពលក្ខខណ្ឌបណ្តាញសង្គម។
+          </p>
+        </details>
+        <details>
+          ♥ RAY, [8/17/2025 10:44 AM]
+          <summary>ការបង់ប្រាក់ធ្វើដូចម្តេច?</summary>
+          <p class="muted">
+            អាចបង់តាម ABA, Wing, ឬធនាគារ ក្នុងស្រុក។ បន្ទាប់ពីកុម៉្មង់
+            យើងនឹងផ្ញើការណែនាំជាក់លាក់ទៅអ៊ីមែល/Telegram របស់អ្នក។
+          </p>
+        </details>
+        <details>
+          <summary>អាច Cancel កុម៉្មង់បានទេ?</summary>
+          <p class="muted">
+            អាចបាន បើសេវាមិនទាន់ចាប់ផ្តើម។ ប៉ុន្តែបើចាប់ផ្តើមរួច មិនអាចពន្យារពេល
+            ឬសងប្រាក់ពេញ។
+          </p>
+        </details>
+      </section>
+      <!-- WING PAYMENT MODAL -->
+      <div class="modal" id="wingModal" aria-hidden="true" role="dialog">
+        <div class="modal-card">
+          <div class="modal-head">
+            <h3>បង់ប្រាក់តាម Wing</h3>
+            <button class="xbtn" onclick="closeWing()">✕</button>
+          </div>
+          <div class="grid-2">
+            <div>
+              <div class="qr">
+                <!-- 👉 Replace src with your real Wing QR image -->
+                <img
+                  id="wingQR"
+                  src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Crect width='100%25' height='100%25' fill='%230b101b'/%3E%3Ctext x='50%25' y='50%25' fill='%238ea0b4' font-size='16' text-anchor='middle' dominant-baseline='middle'%3EYour Wing QR Here%3C/text%3E%3C/svg%3E"
+                  alt="Wing QR"
+                  style="width: 240px; height: 240px; border-radius: 12px"
+                />
+              </div>
+              <p class="small">
+                ស្កេន QR ដើម្បីបង់ប្រាក់ ឬចម្លងព័ត៌មានខាងស្តាំ។
+              </p>
+            </div>
+            <div>
+              <div class="field">
+                <label>ឈ្មោះគណនី</label>
+                <div class="copy">
+                  <input id="wingName" readonly />
+                  <button
+                    class="btn btn-outline"
+                    onclick="copyField('wingName')"
+                  >
+                    ចម្លង
+                  </button>
+                </div>
+              </div>
+              <div class="field">
+                <label>លេខគណនី Wing</label>
+                <div class="copy">
+                  <input id="wingAcc" readonly />
+                  <button
+                    class="btn btn-outline"
+                    onclick="copyField('wingAcc')"
+                  >
+                    ចម្លង
+                  </button>
+                </div>
+              </div>
+              <div class="field">
+                <label>ចំនួនទឹកប្រាក់ (USD)</label>
+                <div class="copy">
+                  <input id="wingAmount" readonly />
+                  <button
+                    class="btn btn-outline"
+                    onclick="copyField('wingAmount')"
+                  >
+                    ចម្លង
+                  </button>
+                </div>
+              </div>
+              <div class="field">
+                <label>សម្រង់ពាក្យកំណត់ (Note)</label>
+                <div class="copy">
+                  <input id="wingNote" readonly />
+                  <button
+                    class="btn btn-outline"
+                    onclick="copyField('wingNote')"
+                  >
+                    ចម្លង
+                  </button>
+                </div>
+                <div class="small">
+                  សូមដាក់ Note នេះពេលបង់ប្រាក់ ដើម្បីកំណត់កុម៉្មង់ឲ្យត្រឹមត្រូវ។
+                </div>
+              </div>
+              <div style="display: flex; gap: 10px">
+                <button class="btn btn-primary" onclick="closeWing()">
+                  បានយល់ហើយ
+                </button>
+                <a class="btn btn-outline" href="#order">ត្រឡប់ទៅកុម៉្មង់</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div
+          style="
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 18px;
+            align-items: start;
+          "
+        >
+          <div>
+            <div class="logo" style="margin-bottom: 8px">
+              <span class="logo-mark"></span> SMM Boost
+            </div>
+            <p class="muted">
+              ទំនាក់ទំនង៖ <strong>Telegram</strong> @your_handle •
+              <strong>Phone</strong> 0x-xxx-xxxx<br />Payments: ABA • Wing •
+              ACLEDA
+            </p>
+          </div>
+          <div>
+            <div class="muted">
+              © <span id="year"></span> SMM Boost — សិទ្ធិគ្រប់យ៉ាងរក្សាទុក
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+          // === Mock pricing per 1000 (USD) ===
+          const PRICE = {
+            facebook: { likes: 3.5, followers: 6.2, views: 1.6, comments: 9.0 },
+            instagram:{ likes: 4.2, followers: 6.9, views: 2.2, comments: 11.0 },
+            tiktok:   { likes: 2.1, followers: 5.2, views: 1.2, comments: 8.0 },
+            youtube:  { likes: 4.0, followers: 7.9, views: 2.9, comments: 12.0 }
+          };
+
+      ♥ RAY, [8/17/2025 10:44 AM]
+      // === Wing account config — replace with your real info ===
+          const WING = {
+            name: 'Your Business Name',
+            account: '012 345 678', // Wing account number
+            qr: null // set to 'your-qr.png' when you have one
+          };
+
+          const platformEl = document.getElementById('platform');
+          const serviceEl  = document.getElementById('service');
+          const qtyEl      = document.getElementById('qty');
+          const calcQty    = document.getElementById('calcQty');
+          const calcRate   = document.getElementById('calcRate');
+          const calcTotal  = document.getElementById('calcTotal');
+          const linkEl     = document.getElementById('link');
+          const contactEl  = document.getElementById('contact');
+
+          const yearEl = document.getElementById('year');
+          yearEl.textContent = new Date().getFullYear();
+
+          function getRate(){
+            const p = platformEl.value; const s = serviceEl.value;
+            return (PRICE[p] && PRICE[p][s]) ? PRICE[p][s] : 0;
+          }
+
+          function format(n){return $${n.toFixed(2)}}
+
+          function recalc(){
+            const q = Math.max(50, Number(qtyEl.value||0));
+            const ratePer1000 = getRate();
+            const rateEach = ratePer1000/1000; // per unit
+            const total = q * rateEach;
+            calcQty.textContent = q;
+            calcRate.textContent = format(rateEach);
+            calcTotal.textContent = format(total);
+            return {q,total}
+          }
+
+          ;['change','keyup'].forEach(evt=>{
+            platformEl.addEventListener(evt,recalc);
+            serviceEl.addEventListener(evt,recalc);
+            qtyEl.addEventListener(evt,recalc);
+          });
+          recalc();
+
+          // === Wing Modal helpers ===
+          const wingModal = document.getElementById('wingModal');
+          const wingQR = document.getElementById('wingQR');
+          const wingName = document.getElementById('wingName');
+          const wingAcc = document.getElementById('wingAcc');
+          const wingAmount = document.getElementById('wingAmount');
+          const wingNote = document.getElementById('wingNote');
+
+          function openWing(amount, order){
+            wingName.value = WING.name;
+            wingAcc.value = WING.account;
+            wingAmount.value = amount.toFixed(2);
+            const note = SMM-${order.platform}-${order.service}-${order.qty};
+            wingNote.value = note;
+            if(WING.qr){ wingQR.src = WING.qr; }
+            wingModal.classList.add('show');
+            wingModal.setAttribute('aria-hidden','false');
+          }
+          function closeWing(){
+            wingModal.classList.remove('show');
+            wingModal.setAttribute('aria-hidden','true');
+          }
+          window.closeWing = closeWing;
+
+          function copyField(id){
+            const el = document.getElementById(id);
+            el.select(); el.setSelectionRange(0, 99999);
+            document.execCommand('copy');
+          }
+          window.copyField = copyField;
+
+          document.getElementById('btnCalc').addEventListener('click', ()=>{
+            const {q,total} = recalc();
+            if(!/^https?:\/\//i.test(linkEl.value)){
+              alert('សូមបញ្ចូល Link ត្រឹមត្រូវ (https://...)');
+              return;
+            }
+            if(!contactEl.value.trim()){
+              alert('សូមបញ្ចូលទំនាក់ទំនង (Email ឬ Telegram)');
+              return;
+            }
+            const order = {
+              platform: platformEl.value,
+              service: serviceEl.value,
+              qty: q,
+              link: linkEl.value,
+              contact: contactEl.value,
+              total: Number(total.toFixed(2))
+            };
+            console.log('ORDER_PREVIEW', order);
+            // Open Wing modal with the exact total
+            openWing(order.total, order);
+          });
+
+          document.getElementById('btnClear').addEventListener('click', ()=>{
+            setTimeout(recalc, 0);
+          });
+    </script>
+  </body>
+</html>
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAYSMM</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+    header {
+      background: #1e293b;
+      padding: 20px;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    main {
+      padding: 30px;
+    }
+    footer {
+      background: #1e293b;
+      padding: 20px;
+      margin-top: 30px;
+    }
+    img.qr {
+      width: 180px;
+      margin-top: 10px;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    🚀 RAYSMM
+  </header>
+
+  <main>
+    <h2>សេវា SMM & Top-up</h2>
+    <p>ផ្តល់សេវាផ្សព្វផ្សាយ បន្ថែម Followers, Views, Likes និង Top-up game.</p>
+  </main>
+
+  <footer>
+    <p>សម្រាប់បង់ប្រាក់តាម Wing/ABA/ACLEDA</p>
+    <img src="wing-qr.png" alt="Wing QR" class="qr">
+    <p style="margin-top:10px;">© 2025 RAYSMM</p>
+  </footer>
+</body>
